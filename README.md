@@ -84,6 +84,7 @@ Without Node.js, clone the repository and copy or symlink a folder from
 | [modernize-variables](skills/modernize-variables/) | Convert legacy DEFINE VARIABLE syntax to modern VAR syntax in ABL code. |
 | [tighten-up](skills/tighten-up/) | Reduce code volume for a file while keeping the functionality the same. |
 | [purge-junk-files](skills/purge-junk-files/) | Clean up an ABL codebase by identifying and removing old backup copies, version-suffixed files, and temporary junk files. |
+| [maintain-appbuilder-code](skills/maintain-appbuilder-code/) | Edit AppBuilder-generated ABL files (.w windows, dialogs, ADM2/ADM1 SmartObjects, structured .p/.i) so they still compile and reopen correctly in AppBuilder. |
 
 ### Analysis and audits
 
