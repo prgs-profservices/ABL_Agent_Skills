@@ -75,6 +75,7 @@ Without Node.js, clone the repository and copy or symlink a folder from
 | [add-openedge-db-field](skills/add-openedge-db-field/) | Add a new field to an OpenEdge database table by generating a .df schema file. |
 | [drop-openedge-db-field](skills/drop-openedge-db-field/) | Remove a field from an OpenEdge database table by generating a .df schema file. |
 | [simplify-st-file](skills/simplify-st-file/) | Simplify an OpenEdge production database structure file to minimum definition for creating an empty database. |
+| [openedge-metaschema](skills/openedge-metaschema/) | Read an OpenEdge database's own schema information (metaschema tables such as _File, _Field, _Index, _StorageObject, _Area and _Sequence). |
 
 ### Code review and modernization
 
