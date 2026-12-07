@@ -97,12 +97,17 @@ PROCEDURE CompileFile:
     DEFINE VARIABLE iDirEntry AS INTEGER NO-UNDO.
     DEFINE VARIABLE iNumDirs AS INTEGER NO-UNDO.
 
-    ASSIGN cInto = REPLACE("./" + cInto + "/tempess","//","/").
+    /* a relative build folder is relative to the project folder; an absolute one is used as is */
+    ASSIGN cInto = REPLACE(cInto, "~\", "/").
+    IF NOT (cInto BEGINS "/" OR INDEX(cInto, ":") = 2) THEN
+        ASSIGN cInto = "./" + cInto.
+    ASSIGN cInto = RIGHT-TRIM(cInto, "/") + "/tempess".
     // message "cInto:" cInto.
     /* OS-CREATE-DIR makes one level only, and the build folder may not exist yet */
     DO iDirEntry = 1 TO NUM-ENTRIES(cInto, "/"):
         ASSIGN cDirPath = (IF iDirEntry = 1 THEN "" ELSE cDirPath + "/") + ENTRY(iDirEntry, cInto, "/").
 
+        IF cDirPath = "" THEN NEXT.
         FILE-INFO:FILE-NAME = cDirPath.
         IF FILE-INFO:FULL-PATHNAME = ? THEN DO:
             OS-CREATE-DIR VALUE(cDirPath).

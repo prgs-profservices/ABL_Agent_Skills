@@ -22,9 +22,7 @@ DEFINE VARIABLE cFilename AS CHARACTER NO-UNDO.
 DEFINE VARIABLE lSuccess AS LOGICAL NO-UNDO.
 
 ASSIGN cFilename = SESSION:PARAMETER.
-MESSAGE "DEBUG 1".
 RUN SetPropath.
-MESSAGE "DEBUG 2".
 
 RUN NormalizeFilename(INPUT-OUTPUT cFilename).
 MESSAGE "Normalized filename: " + cFilename.
@@ -46,22 +44,17 @@ PROCEDURE SetPropath:
 
     FIX-CODEPAGE(lcJson) = "UTF-8".
     COPY-LOB FROM FILE "openedge-project.json" TO lcJson.
-MESSAGE "DEBUG 2.1".
     oParser = NEW ObjectModelParser().
     oRoot = CAST(oParser:Parse(lcJson), JsonObject).
-MESSAGE "DEBUG 2.2".
     oBuild = oRoot:GetJsonArray("buildPath").
-MESSAGE "DEBUG 2.3".
     DO iIndex = 1 TO oBuild:Length:
         oItem = oBuild:GetJsonObject(iIndex).
-MESSAGE "DEBUG 2.4".
 
         /* source folders belong on the PROPATH too, or classes cannot be compiled */
         IF cPropath > "" THEN
             cPropath = cPropath + ",".
 
         cPropath = cPropath + REPLACE(oItem:GetCharacter("path"), "$~{DLC~}", cDLC).
-MESSAGE "DEBUG 2.6".
         IF oItem:Has("type") AND oItem:GetCharacter("type") = "source"
             AND oItem:Has("build") THEN DO:
             cInto = oItem:GetCharacter("build").
