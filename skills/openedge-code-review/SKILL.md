@@ -34,6 +34,7 @@ Analyze OpenEdge ABL files (.cls, .p, .i, .w) and provide recommendations based 
 2. **Load the coding standards**
    - Read the `rules.md` file from the skill directory
    - If a `problems.md` file exists in the skill directory, read it as well
+   - If the **abl-pitfalls** skill is available, read its `SKILL.md` too, and flag its traps (missing `BLOCK-LEVEL ON ERROR UNDO, THROW`, code that compiles but behaves unexpectedly, unsafe names)
    - Understand the rules and problems that apply to the file type being reviewed
 
 3. **Analyze the file**

@@ -27,7 +27,7 @@ Do not rely on memory or a word list. Check the names you intend to use, especia
 powershell.exe -NoProfile -File <skill-dir>\check-abl-names.ps1 -Name rowIndex,time,guid -Dlc <DLC>
 ```
 
-`<skill-dir>` is the folder containing this SKILL.md. Determine DLC with the **get-project-dlc** skill. The script needs no database. It writes the names into small probe programs, which it compiles and runs in a new temporary folder that it then removes. It accepts only identifier characters in a name.
+`<skill-dir>` is the folder containing this SKILL.md. Determine DLC with the **get-project-dlc** skill. The script needs no database. It writes the names into small probe programs, which it compiles and runs in a new temporary folder that it then removes. It accepts only identifier characters in a name. It runs only on Windows; on other platforms, prefer the compound names described below.
 
 | Output | Meaning |
 |---|---|
@@ -81,9 +81,7 @@ A `CHARACTER` value cannot exceed 32000 bytes: concatenating past it raises erro
 
 ## ABLUnit
 
-- `@BeforeEach` / `@AfterEach` (older names `@Setup` / `@TearDown`) run around **every** test.
-- `@BeforeAll` / `@AfterAll` (older names `@Before` / `@After`) run **once** per class. This is the reverse of what JUnit 4 users expect from `@Before` and `@After`.
-- `@Test` methods inherited from a base class do not run, and nothing reports that.
+For ABLUnit traps, such as legacy annotation names and inherited `@Test` methods, see the **create-ablunit-tests** skill (`annotations-reference.md`).
 
 ## Script integrity
 
