@@ -75,6 +75,7 @@ Without Node.js, clone the repository and copy or symlink a folder from
 | [add-openedge-db-field](skills/add-openedge-db-field/) | Add a new field to an OpenEdge database table by generating a .df schema file. |
 | [drop-openedge-db-field](skills/drop-openedge-db-field/) | Remove a field from an OpenEdge database table by generating a .df schema file. |
 | [simplify-st-file](skills/simplify-st-file/) | Simplify an OpenEdge production database structure file to minimum definition for creating an empty database. |
+| [generate-st-from-df](skills/generate-st-from-df/) | Generate a minimal OpenEdge database structure file (.st) from the storage areas referenced in a .df schema definition file. |
 
 ### Code review and modernization
 
@@ -98,6 +99,9 @@ Without Node.js, clone the repository and copy or symlink a folder from
 | [audit-os-command-execution](skills/audit-os-command-execution/) | Analyze ABL code to inventory OS command execution points and generate a target-platform OS command compatibility audit after two AI passes (unresolved command resolution, then platform-only and gating review). |
 | [find-encrypted-source](skills/find-encrypted-source/) | Scan ABL source files in the project to identify which ones are XCODE-encrypted (start with byte 0x13), and write results to a CSV in the docs/ folder. |
 | [function-point-analysis-shortcut](skills/function-point-analysis-shortcut/) | Estimate a project's rebuild effort and cost using a fast function-point-analysis shortcut (NESMA Indicative Function Point Count — data functions only, no transaction rating) instead of a full FPA, then convert the result to hours and price using user-supplied hours-per-FP and price-per-hour rates. |
+| [inventory-abl-compile-time-arguments](skills/inventory-abl-compile-time-arguments/) | Find executable ABL programs containing positional compile-time argument references such as {1} and {2}, to inventory programs requiring source deployment or identify precompilation exclusions. |
+| [inventory-abl-xref-includes](skills/inventory-abl-xref-includes/) | List direct, nested, or conditional ABL include dependencies of a source file, using compiler XREF when it compiles and recursive source tracing as a fallback. |
+| [read-ablunit-coverage](skills/read-ablunit-coverage/) | Read ABLUnit Test Runner line coverage, uncovered executable lines, execution counts, and per-test attribution for an OpenEdge ABL source file. |
 
 ### Documentation
 
