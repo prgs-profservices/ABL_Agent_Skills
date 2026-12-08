@@ -66,7 +66,7 @@ Wrap database-modifying tests in transactions and undo them after verification.
 METHOD PUBLIC VOID test_CreateCustomer_rollback():
     DEFINE VARIABLE lSuccess AS LOGICAL NO-UNDO.
 
-    DO TRANSACTION ON ERROR UNDO, LEAVE:
+    DO TRANSACTION ON ERROR UNDO, THROW:
         // Create test data
         CREATE Customer.
         ASSIGN
@@ -87,6 +87,10 @@ METHOD PUBLIC VOID test_CreateCustomer_rollback():
 END METHOD.
 ```
 
+Keep `ON ERROR UNDO, THROW` on this block. With `ON ERROR UNDO, LEAVE`, a failed assertion inside it is swallowed and the test passes.
+
+This test class refers to the `Customer` table, so the database must be connected at startup (for example `-pf dbconn.pf`), not in `@BeforeAll`. Do not also `CONNECT` it in `@BeforeAll`: the database is already connected.
+
 **Limitations:**
 - Not suitable for testing transaction logic itself
 - May not work with methods that commit internally
@@ -97,22 +101,17 @@ END METHOD.
 Run tests against a separate test database that can be reset.
 
 **Best practices:**
-- Configure test database connection in ablunit.json or dbconn.pf
+- Configure the test database connection in a parameter file such as `dbconn.pf`
 - Document which database tests run against
 - Ensure test database has representative data
 - Consider periodic database resets/refreshes
 
-**Configuration example (ablunit.json):**
-```json
-{
-  "options": {
-    "dbConnections": [{
-      "name": "testdb",
-      "connect": "-db testdb -H localhost -S 9201"
-    }]
-  }
-}
+**Configuration example (`dbconn.pf`):**
+```text
+-db testdb -H localhost -S 9201
 ```
+
+The **test-with-ablunit** skill passes it as `-pf dbconn.pf`. A `dbConnections` entry in `ablunit.json` does not connect anything. (This is different from `dbConnections` in `openedge-project.json`, which **test-with-ablunit** falls back to when there is no `dbconn.pf`.)
 
 ### Strategy 4: Mock Objects (No Database)
 

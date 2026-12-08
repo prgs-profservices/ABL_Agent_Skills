@@ -120,7 +120,7 @@ Read and analyze the source file to understand:
    ```
 
 2. **USING statements:**
-   - `USING Progress.Lang.*`
+   - `USING Progress.Lang.*.`
    - `USING OpenEdge.Core.Assert FROM PROPATH.`
    - Source class being tested
    - Any required dependencies
@@ -143,10 +143,10 @@ Read and analyze the source file to understand:
 
    For details on annotations, **read `annotations-reference.md`**. Summary:
 
-   - `@BeforeAll` - Once per class before all tests (STATIC, for database connections)
+   - `@BeforeAll` - Once per class before all tests (for database connections)
    - `@BeforeEach` - Before each test (for object initialization)
    - `@AfterEach` - After each test (for cleanup)
-   - `@AfterAll` - Once after all tests (STATIC, for database disconnect)
+   - `@AfterAll` - Once after all tests (for database disconnect)
 
    Use current annotation names (not legacy @Before, @Setup, @TearDown, @After)
 
@@ -166,7 +166,7 @@ METHOD PUBLIC VOID test_methodName_scenario():
     // Act - execute the method being tested
     // Assert - verify expected results
 
-    Assert:Equals(expected, actual, "description").
+    Assert:Equals(expected, actual).
 END METHOD.
 ```
 
@@ -181,7 +181,7 @@ END METHOD.
 - State changes (verify side effects)
 
 **Common assertions:**
-- `Assert:Equals(expected, actual, message)`
+- `Assert:Equals(expected, actual)` - takes no message; use `Assert:IsTrue(expected = actual, message)` if you need one (for objects, `=` compares references; use `expected:Equals(actual)` to compare values)
 - `Assert:IsTrue(condition, message)` / `Assert:IsFalse(condition, message)`
 - `Assert:IsNull(object, message)` / `Assert:NotNull(object, message)`
 - `Assert:NotNullOrEmpty(string, message)`
