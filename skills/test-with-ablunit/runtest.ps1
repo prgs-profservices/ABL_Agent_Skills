@@ -165,6 +165,14 @@ if (Test-Path $projectJsonPath) {
     }
 }
 
+# Remove results of an earlier run, so that they cannot be mistaken for this one.
+$resultsPath = Join-Path $tempDir "results.xml"
+foreach ($oldResult in @($resultsPath, (Join-Path $tempDir "results.json"))) {
+    if (Test-Path $oldResult) {
+        Remove-Item $oldResult -Force -ErrorAction Stop
+    }
+}
+
 # Build the -param string
 $updatesLogPath = Join-Path $tempDir "updates.log"
 $paramString = "CFG=$ablunitJsonPath ALIASES=$aliasesString ATTR_ABLUNIT_EVENT_FILE=$updatesLogPath"
@@ -179,15 +187,29 @@ Write-Host '=============================='
 # Execute the command
 cmd.exe /s /c $cmdLine
 
-# Check exit code and results
-$exitCode = $LASTEXITCODE
-$resultsPath = Join-Path $tempDir "results.xml"
-
-if (Test-Path $resultsPath) {
-    Write-Host "`nTest execution completed. Results:" -ForegroundColor Green
-    exit 0
-} else {
-    Write-Host "`nNo results file generated. Test execution may have failed." -ForegroundColor Yellow
-    Write-Host "Check $tempDir\updates.log for details." -ForegroundColor Yellow
-    exit $exitCode
+# The _progres exit code does not report test results, so read them from results.xml.
+if (-not (Test-Path $resultsPath)) {
+    Write-Host "`nNo results file generated. The tests did not run." -ForegroundColor Yellow
+    Write-Host "Check the output above and $tempDir/updates.log for details." -ForegroundColor Yellow
+    exit 4
 }
+
+# Read only the totals on the root element. Failure messages can hold characters that
+# stop the file from parsing as XML.
+$root = [regex]::Match((Get-Content $resultsPath -Raw), '<testsuites[^>]*>').Value
+$tests, $failures, $errors = foreach ($name in 'tests', 'failures', 'errors') {
+    [int][regex]::Match($root, "$name=`"(\d+)`"").Groups[1].Value
+}
+
+Write-Host "`nTests: $tests, failures: $failures, errors: $errors (details in $resultsPath)"
+
+if ($tests -eq 0) {
+    Write-Host "No tests were run." -ForegroundColor Yellow
+    exit 4
+}
+if ($failures -gt 0 -or $errors -gt 0) {
+    Write-Host "Tests failed." -ForegroundColor Red
+    exit 5
+}
+Write-Host "Tests passed." -ForegroundColor Green
+exit 0

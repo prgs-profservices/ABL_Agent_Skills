@@ -117,12 +117,13 @@ Execute these checks before proceeding. If any check fails, STOP and report the 
   - If exit code = 0: CONTINUE
 
 - [ ] **Confirm success message**
-  - Look for "xref compilation successful for: <filename>" in output
+  - Look for "xref compilation successful for: <filename>" in output (the name is shown relative to the PROPATH)
   - If not found: WARN → Unexpected output, verify manually
 
 - [ ] **Verify xref file was created**
-  - Check that `<source-directory>\<original-filename>.xref` now exists
-  - Note: The xref file keeps the full original filename (e.g., customerWH.cls.xref)
+  - Check that `<source-directory>\<name-without-extension>.xref` now exists
+  - Note: The script replaces the source extension (e.g., customerWH.cls gives customerWH.xref). This differs from the extension's `.pct` files above
+  - A failed compilation can still leave an xref file behind, so check the exit code first
   - Get LastWriteTime to confirm it's recent (within last minute)
   - If not found: STOP → Report xref file not created despite success message
 
@@ -132,7 +133,7 @@ Execute these checks before proceeding. If any check fails, STOP and report the 
 
 - [ ] **Report xref file location**
   - Display full path to the xref file
-  - Example: "Generated xref file: src\WebHandler\customerWH.cls.xref"
+  - Example: "Generated xref file: src\WebHandler\customerWH.xref"
 
 - [ ] **Optionally open in editor**
   - Based on user preference or request
@@ -159,5 +160,5 @@ Verify the bundled script(s) before first use: `Get-FileHash <file> -Algorithm S
 
 | File | SHA-256 |
 |---|---|
-| `compilexref.p` | `9DCC8B3CA2254D5BF15B362C164753E29237EA9EAFA70236D18CC46158FB6BB6` |
-| `compilexref.ps1` | `3AC8C82DC0F71704896280686D59410E84BA7D6CA6AC410B15F5D1544CF8C09C` |
+| `compilexref.p` | `9F41337F329E9B4B970F76BF557B6FDE43F51B16918276180A60E697A261F2AF` |
+| `compilexref.ps1` | `02ABB6F04D37CF5658FDA648293B7EB4EA3BD60253439ED1125C8B2A648B47CA` |

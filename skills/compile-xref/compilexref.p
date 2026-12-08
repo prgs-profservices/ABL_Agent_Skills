@@ -56,13 +56,11 @@ MESSAGE "DEBUG 2.3".
         oItem = oBuild:GetJsonObject(iIndex).
 MESSAGE "DEBUG 2.4".
 
-        IF oItem:GetCharacter("type") = "propath" THEN DO:
-MESSAGE "DEBUG 2.5".
-            IF cPropath > "" THEN
-                cPropath = cPropath + ",".
+        /* source folders belong on the PROPATH too, or classes cannot be compiled */
+        IF cPropath > "" THEN
+            cPropath = cPropath + ",".
 
-            cPropath = cPropath + REPLACE(oItem:GetCharacter("path"), "$~{DLC~}", cDLC).
-        END.
+        cPropath = cPropath + REPLACE(oItem:GetCharacter("path"), "$~{DLC~}", cDLC).
 MESSAGE "DEBUG 2.6".
         IF oItem:Has("type") AND oItem:GetCharacter("type") = "source"
             AND oItem:Has("build") THEN DO:
@@ -77,28 +75,27 @@ END PROCEDURE.
 
 PROCEDURE NormalizeFilename:
     DEFINE INPUT-OUTPUT PARAMETER pcFilename AS CHARACTER NO-UNDO.
-    DEFINE VARIABLE cTestPath AS CHARACTER NO-UNDO.
-    DEFINE VARIABLE iSlashPos AS INTEGER   NO-UNDO.
+    DEFINE VARIABLE cEntry AS CHARACTER NO-UNDO.
+    DEFINE VARIABLE iEntry AS INTEGER   NO-UNDO.
 
     ASSIGN pcFilename = REPLACE(pcFilename, "~\", "/").
+    IF pcFilename BEGINS "./" THEN
+        pcFilename = SUBSTRING(pcFilename, 3).
 
-    ASSIGN cTestPath = pcFilename.
+    /* a file in a PROPATH folder is compiled by its name relative to that folder */
+    DO iEntry = 1 TO NUM-ENTRIES(PROPATH):
+        cEntry = RIGHT-TRIM(REPLACE(ENTRY(iEntry, PROPATH), "~\", "/"), "/").
+        IF cEntry BEGINS "./" THEN
+            cEntry = SUBSTRING(cEntry, 3).
 
-    DO WHILE cTestPath > "":
-        FILE-INFO:FILE-NAME = cTestPath.
-
-        IF FILE-INFO:FULL-PATHNAME <> ? THEN DO:
-            ASSIGN pcFilename = cTestPath.
+        IF cEntry <> "" AND pcFilename BEGINS cEntry + "/" THEN DO:
+            pcFilename = SUBSTRING(pcFilename, LENGTH(cEntry) + 2).
             RETURN.
         END.
-
-        ASSIGN iSlashPos = INDEX(cTestPath, "/").
-
-        IF iSlashPos = 0 THEN
-            LEAVE.
-
-        ASSIGN cTestPath = SUBSTRING(cTestPath, iSlashPos + 1).
     END.
+
+    /* otherwise compile it by its path from the current folder */
+    PROPATH = PROPATH + ",.".
 
 END PROCEDURE.
 

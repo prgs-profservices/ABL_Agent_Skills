@@ -77,6 +77,19 @@ $env:DLC = "C:\Progress\OpenEdge"
 - **No visible GUI output**: GUI programs may show output in an OpenEdge window, alert box, status area, or not capture output in the terminal. Report the exit code and any terminal output that is available.
 - **Batch program hangs**: Batch-mode programs should not use UI dialogs such as `VIEW-AS ALERT-BOX`, because they can block waiting for user input.
 
+## Exit Codes
+
+A batch session's exit code reports failure only partly. **A non-zero code means failure. A zero code does not mean success.** Observed with `_progres -b` on OpenEdge 12.8.12, Windows:
+
+| What happened | Exit code |
+|---|---|
+| Program not found, did not compile, or database connection failed | 2 |
+| Error thrown out of the startup procedure (with `BLOCK-LEVEL ON ERROR UNDO, THROW`) | 2 |
+| Run-time error in a procedure without `BLOCK-LEVEL ON ERROR UNDO, THROW` | 0 |
+| `RETURN ERROR`, `STOP` or `QUIT` | 0 |
+
+Always read the output for error messages before reporting success. When a result must be checked reliably, have the program write an explicit success line as its last action and look for it.
+
 ## Reporting Results
 
 When this skill is invoked at the user's explicit request, include the command result in the chat response, especially exit code and relevant terminal output.

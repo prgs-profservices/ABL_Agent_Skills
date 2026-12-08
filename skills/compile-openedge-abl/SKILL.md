@@ -47,6 +47,8 @@ powershell.exe -NoProfile -File $scriptPath src\web\helloworld.w other params he
 
 ## Reporting Results
 
+The script exits 0 when the file compiled (with or without warnings) and 1 when it did not. It exits 2 for invalid arguments.
+
 If the compilation was successful, the response should say "Compilation successful for: <filename>". If the compilation was not successful, the response should say "Compilation failed for: <filename>".
 
 When this skill is invoked at the user's explicit request, include the relevant compiler output in the chat response, especially failure diagnostics.
@@ -59,5 +61,5 @@ Verify the bundled script(s) before first use: `Get-FileHash <file> -Algorithm S
 
 | File | SHA-256 |
 |---|---|
-| `compilefile.p` | `27C4CE3A1F58F559B2826C6763329ACF2F3499D3F6B8259975F3203F0B446C78` |
-| `compilefile.ps1` | `CD982524D09A17AE8AF46A0464A7E85D633E7DBF919A2C10619D24813306188C` |
+| `compilefile.p` | `44C1EF82B3426DD67FFEE69E26D24DE509129943D28FD5C1F1613BF83EF4A693` |
+| `compilefile.ps1` | `ED15F41C6B8298B71A207C6B2E79BC39554E9E1A5F945B2F6A69E130BAF8E2CA` |
