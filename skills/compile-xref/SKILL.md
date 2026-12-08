@@ -29,7 +29,7 @@ Execute these checks before proceeding. If any check fails, STOP and report the 
 
 - [ ] **Verify openedge-project.json exists**
   - Check workspace root for openedge-project.json
-  - If missing: Warn → Limited functionality (cannot check for .pct xref or determine parameters automatically)
+  - If missing: Warn → Limited functionality (cannot check for .pct xref or determine parameters automatically). The script then compiles with the default PROPATH plus the current folder, and says so
 
 - [ ] **Verify DLC environment variable** (for compilation)
   - Check if $env:DLC is set
@@ -160,5 +160,5 @@ Verify the bundled script(s) before first use: `Get-FileHash <file> -Algorithm S
 
 | File | SHA-256 |
 |---|---|
-| `compilexref.p` | `72F03C115AFE572652808C755B9674D580E89DD85966738D721B66ECE2639742` |
+| `compilexref.p` | `D36755567F9456CE1229FCF7BCA950B3F7F8DD41727E9CF3F639E3BB83EDCD6E` |
 | `compilexref.ps1` | `DEB530CA1C44EA00670FA585E2D6BDF694DBB1DA2A2DB14261929186F7E20CEB` |

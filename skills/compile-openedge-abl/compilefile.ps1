@@ -43,6 +43,12 @@ foreach ($arg in $rest) {
   }
 }
 
+# The PROPATH and build folder come from openedge-project.json in the current folder.
+if (-not (Test-Path -LiteralPath "openedge-project.json" -PathType Leaf)) {
+  Write-Error "openedge-project.json not found in $((Get-Location).Path). Run from the project root."
+  exit 2
+}
+
 # Build a raw tail string EXACTLY as tokens joined by spaces
 # (this preserves order; and since you used --%, tokens are already literal)
 $restLine = $rest -join ' '

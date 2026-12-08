@@ -42,6 +42,14 @@ PROCEDURE SetPropath:
     cDLC = OS-GETENV("DLC").
     MESSAGE "DLC: " + cDLC.
 
+    /* an absolute name, so that FILE-INFO does not search the PROPATH */
+    FILE-INFO:FILE-NAME = ".".
+    FILE-INFO:FILE-NAME = FILE-INFO:FULL-PATHNAME + "/openedge-project.json".
+    IF FILE-INFO:FULL-PATHNAME = ? THEN DO:
+        MESSAGE "openedge-project.json not found; using the default PROPATH.".
+        RETURN.
+    END.
+
     FIX-CODEPAGE(lcJson) = "UTF-8".
     COPY-LOB FROM FILE "openedge-project.json" TO lcJson.
     oParser = NEW ObjectModelParser().
