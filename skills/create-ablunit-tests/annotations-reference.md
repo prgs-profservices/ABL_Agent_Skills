@@ -188,3 +188,5 @@ END METHOD.
 4. **Clean up in @AfterEach** - Don't let tests affect each other
 5. **Document @Ignore usage** - Explain why test is skipped
 6. **Use @Test(expected) for error testing** - Cleaner than try-catch blocks
+7. **Put @Test methods in the test class itself** - `@Test` methods inherited from a base class do not run, and nothing reports that
+8. **Do not read legacy names as JUnit 4** - `@Before` / `@After` run **once** per class (like `@BeforeAll` / `@AfterAll`), not around every test
