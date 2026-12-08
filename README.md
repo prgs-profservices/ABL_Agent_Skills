@@ -91,6 +91,7 @@ Without Node.js, clone the repository and copy or symlink a folder from
 
 | Skill | What it does |
 | --- | --- |
+| [abl-index-selection](skills/abl-index-selection/) | Work out which index ABL will pick for a FIND, FOR EACH or OPEN QUERY, and which brackets it will use. |
 | [abl-project-metrics](skills/abl-project-metrics/) | Compute project size and scope metrics for an OpenEdge ABL project, keeping production functional source separate from test source. |
 | [analyze-abl-dependencies](skills/analyze-abl-dependencies/) | Analyze OpenEdge ABL code to determine external (non-ABL) dependencies such as .NET assemblies, Java classes, COM objects, DLLs, and web services. |
 | [analyze-oe-profile](skills/analyze-oe-profile/) | Parse an OpenEdge PROFILER v3 .out or .prof file and report the hottest source lines by exclusive (self) CPU time, using the LineSummary section for accurate per-line attribution. |
