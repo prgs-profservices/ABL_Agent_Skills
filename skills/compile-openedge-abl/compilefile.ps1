@@ -58,4 +58,8 @@ Write-Host $cmdLine
 Write-Host '================================================'
 
 # Execute via cmd so mbpro.bat sees one cohesive command line
-cmd.exe /s /c $cmdLine
+cmd.exe /s /c $cmdLine | Tee-Object -Variable output
+
+# _progres can exit 0 when compilation fails, so check the output itself.
+if (@(@($output) -match '^Compilation successful for:').Count -eq 0) { exit 1 }
+exit 0

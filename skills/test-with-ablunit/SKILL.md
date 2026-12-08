@@ -88,6 +88,17 @@ The script handles all setup automatically including DLC detection.
 
 ### Step 5: Display Results
 
+Check the script's exit code first:
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Tests ran with no failures or errors (ignored tests do not count against this) |
+| 5 | At least one test failed or raised an error |
+| 4 | No tests ran: no results file (for example a compile error or a failed database connection), or a test file with no tests |
+| 1, 2, 3 | Invalid arguments, DLC not found, or the ABLUnit extension not found |
+
+With exit code 4 there are no results to show. Report why from the command output.
+
 Parse `ablunit/results.xml` and format output:
 
 Use these colored status emoji in chat output. The skill source stores them as ASCII-safe HTML entities; when displaying results to the user, output the actual rendered emoji, not the entity text.
@@ -123,4 +134,4 @@ Verify the bundled script(s) before first use: `Get-FileHash <file> -Algorithm S
 
 | File | SHA-256 |
 |---|---|
-| `runtest.ps1` | `7269ACBA025D40E6C0EAFBB9C847968CFBEAE763AF74032E169A273E3245AB0A` |
+| `runtest.ps1` | `54A98307C0363C2AD59F1CF69E27661700183C4F17A8791B44B952F711C8308E` |

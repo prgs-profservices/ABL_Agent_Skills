@@ -63,28 +63,27 @@ END PROCEDURE.
 
 PROCEDURE NormalizeFilename:
     DEFINE INPUT-OUTPUT PARAMETER pcFilename AS CHARACTER NO-UNDO.
-    DEFINE VARIABLE cTestPath AS CHARACTER NO-UNDO.
-    DEFINE VARIABLE iSlashPos AS INTEGER   NO-UNDO.
+    DEFINE VARIABLE cEntry AS CHARACTER NO-UNDO.
+    DEFINE VARIABLE iEntry AS INTEGER   NO-UNDO.
 
     ASSIGN pcFilename = REPLACE(pcFilename, "~\", "/").
+    IF pcFilename BEGINS "./" THEN
+        pcFilename = SUBSTRING(pcFilename, 3).
 
-    ASSIGN cTestPath = pcFilename.
+    /* a file in a PROPATH folder is compiled by its name relative to that folder */
+    DO iEntry = 1 TO NUM-ENTRIES(PROPATH):
+        cEntry = RIGHT-TRIM(REPLACE(ENTRY(iEntry, PROPATH), "~\", "/"), "/").
+        IF cEntry BEGINS "./" THEN
+            cEntry = SUBSTRING(cEntry, 3).
 
-    DO WHILE cTestPath > "":
-        FILE-INFO:FILE-NAME = cTestPath.
-
-        IF FILE-INFO:FULL-PATHNAME <> ? THEN DO:
-            ASSIGN pcFilename = cTestPath.
+        IF cEntry <> "" AND pcFilename BEGINS cEntry + "/" THEN DO:
+            pcFilename = SUBSTRING(pcFilename, LENGTH(cEntry) + 2).
             RETURN.
         END.
-
-        ASSIGN iSlashPos = INDEX(cTestPath, "/").
-
-        IF iSlashPos = 0 THEN
-            LEAVE.
-
-        ASSIGN cTestPath = SUBSTRING(cTestPath, iSlashPos + 1).
     END.
+
+    /* otherwise compile it by its path from the current folder */
+    PROPATH = PROPATH + ",.".
 
 END PROCEDURE.
 
@@ -98,11 +97,21 @@ PROCEDURE CompileFile:
     DEFINE VARIABLE iDirEntry AS INTEGER NO-UNDO.
     DEFINE VARIABLE iNumDirs AS INTEGER NO-UNDO.
 
-    ASSIGN cInto = REPLACE("./" + cInto + "/tempess","//","/").
+    /* a relative build folder is relative to the project folder; an absolute one is used as is */
+    ASSIGN cInto = REPLACE(cInto, "~\", "/").
+    IF NOT (cInto BEGINS "/" OR INDEX(cInto, ":") = 2) THEN
+        ASSIGN cInto = "./" + cInto.
+    ASSIGN cInto = RIGHT-TRIM(cInto, "/") + "/tempess".
     // message "cInto:" cInto.
-    FILE-INFO:FILE-NAME = cInto.
-    IF FILE-INFO:FULL-PATHNAME = ? THEN DO:
-        OS-CREATE-DIR VALUE(cInto).
+    /* OS-CREATE-DIR makes one level only, and the build folder may not exist yet */
+    DO iDirEntry = 1 TO NUM-ENTRIES(cInto, "/"):
+        ASSIGN cDirPath = (IF iDirEntry = 1 THEN "" ELSE cDirPath + "/") + ENTRY(iDirEntry, cInto, "/").
+
+        IF cDirPath = "" THEN NEXT.
+        FILE-INFO:FILE-NAME = cDirPath.
+        IF FILE-INFO:FULL-PATHNAME = ? THEN DO:
+            OS-CREATE-DIR VALUE(cDirPath).
+        END.
     END.
 
     ASSIGN cFilePath = pcFilename
