@@ -45,13 +45,15 @@ A method can also take the name of a built-in function. It then replaces the fun
 
 ## Errors can be lost
 
-Put `BLOCK-LEVEL ON ERROR UNDO, THROW.` at the top of every new class and procedure, after any `USING` statements. Without it, in a class method or a `.p` file run with `RUN`:
+Put `BLOCK-LEVEL ON ERROR UNDO, THROW.` at the top of every new class and procedure, after any `USING` statements. Without it, in a class method, a `.p` file run with `RUN`, an internal procedure or a user-defined function:
 
 | In the called code | Without `BLOCK-LEVEL` | With it |
 |---|---|---|
 | `UNDO, THROW NEW ...` | The message is printed and the **caller carries on as if the call succeeded** | The caller catches it |
 | `UNDO, THROW` inside a `DO TRANSACTION` block | The message is printed and the code carries on after the block | The caller catches it |
-| A run-time error, such as `INTEGER("abc")` | The message is printed and the code carries on | The caller catches it |
+| A run-time error, such as `INTEGER("abc")` | The message is printed and the rest of the routine is skipped, so the caller carries on. Inside a `DO TRANSACTION` or `REPEAT` block, only the rest of the block is skipped | The caller catches it |
+
+Without `BLOCK-LEVEL`, a user-defined function returns `?` when the error is in its body, and its normal value when the error is inside a `DO TRANSACTION` block.
 
 The statement must be in the file that raises the error: having it in the caller does not help. Adding it to existing code changes how errors travel, so ask before doing that.
 
