@@ -26,7 +26,7 @@ Understanding ABLUnit annotations is crucial for creating well-structured tests.
 
 - **Use current names** (@BeforeAll, @BeforeEach, @AfterEach, @AfterAll) for new tests - legacy names are deprecated
 - **Multiple @BeforeEach** methods allowed - they execute in definition order
-- **@BeforeAll/@AfterAll** methods must be STATIC
+- **@BeforeAll/@AfterAll**: one of each per class. They can be instance or STATIC methods, but a STATIC method can use only static members
 - **@Test annotation is mandatory** - without it, the method won't be recognized as a test
 - Tests without `@TestSuite` annotation or at least one `@Test` annotation are ignored by ABLUnit
 
@@ -34,14 +34,14 @@ Understanding ABLUnit annotations is crucial for creating well-structured tests.
 
 ```
 Class: test_Calculator
-├─ @BeforeAll setupDatabase()        ← Runs once (STATIC)
+├─ @BeforeAll setupDatabase()        ← Runs once
 ├─ @BeforeEach setUp()               ← Runs before test1
 ├─ @Test test_Addition()             ← Test 1
 ├─ @AfterEach tearDown()             ← Runs after test1
 ├─ @BeforeEach setUp()               ← Runs before test2
 ├─ @Test test_Subtraction()          ← Test 2
 ├─ @AfterEach tearDown()             ← Runs after test2
-└─ @AfterAll cleanupDatabase()       ← Runs once (STATIC)
+└─ @AfterAll cleanupDatabase()       ← Runs once
 ```
 
 ## Annotation Details
@@ -51,18 +51,16 @@ Class: test_Calculator
 **Purpose:** One-time setup before any tests run
 
 **Requirements:**
-- Method must be STATIC
+- Can be an instance or a STATIC method (a STATIC method can use only static members)
 - Runs once per test class
 - Use for expensive operations like database connections, file loading
+- If the test class itself refers to database tables, connect the database at startup instead (for example `-pf dbconn.pf`). Connecting here is too late: the class does not load
 
 **Example:**
 ```abl
-DEFINE PRIVATE STATIC VARIABLE hDatabase AS HANDLE NO-UNDO.
-
 @BeforeAll.
 METHOD PUBLIC STATIC VOID setupDatabase():
-    CONNECT VALUE("sports2020") NO-ERROR.
-    hDatabase = LAST-EVENT:SELF.
+    CONNECT VALUE("sports2020").
 END METHOD.
 ```
 
@@ -137,7 +135,7 @@ END METHOD.
 **Purpose:** One-time cleanup after all tests run
 
 **Requirements:**
-- Method must be STATIC
+- Can be an instance or a STATIC method (a STATIC method can use only static members)
 - Runs once after all tests complete
 - Use for cleanup like disconnecting databases
 
@@ -178,7 +176,7 @@ END METHOD.
 | `Assert:NotNull(object[, message])` | Not null check - optional message |
 | `Assert:NotNullOrEmpty(string[, message])` | String not empty - optional message |
 
-**Note:** Not all Assert methods support optional message parameters. `Equals()` and `NotEqual()` only accept two parameters (expected and actual values). If you need a custom error message when comparing values, use `Assert:IsTrue(value1 = value2, "custom message")` instead.
+**Note:** Not all Assert methods support optional message parameters. `Equals()` and `NotEqual()` only accept two parameters (expected and actual values). If you need a custom error message when comparing values, use `Assert:IsTrue(value1 = value2, "custom message")` instead. For objects, `=` compares references; use `Assert:IsTrue(oExpected:Equals(oActual), "custom message")` to compare values.
 
 ## Best Practices
 

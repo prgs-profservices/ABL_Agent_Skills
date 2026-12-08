@@ -34,7 +34,7 @@ END METHOD.
 METHOD PUBLIC VOID test_CreateCustomer_rollback():
     DEFINE VARIABLE lSuccess AS LOGICAL NO-UNDO.
 
-    DO TRANSACTION ON ERROR UNDO, LEAVE:
+    DO TRANSACTION ON ERROR UNDO, THROW:
         // Create test data
         CREATE Customer.
         ASSIGN
@@ -54,6 +54,8 @@ METHOD PUBLIC VOID test_CreateCustomer_rollback():
     Assert:IsFalse(lSuccess, "Customer should be rolled back").
 END METHOD.
 ```
+
+Keep `ON ERROR UNDO, THROW` on this block; with `UNDO, LEAVE` a failed assertion inside it is swallowed. Because the test class refers to `Customer`, connect the database at startup (for example `-pf dbconn.pf`), not in `@BeforeAll` (see `database-safety.md`, Strategy 2).
 
 ### Pattern 9: Testing Edge Cases
 
@@ -125,7 +127,7 @@ METHOD PUBLIC VOID test_Init_setsRequiredProperties():
 
     Assert:NotNull(oObj, "Object should be created").
     Assert:Equals("Name", oObj:Name).
-    Assert:Equals(123, oObj:Value).
+    Assert:Equals(123, oObj:Quantity).
     Assert:IsTrue(oObj:IsActive, "IsActive should be true").
 
     FINALLY:

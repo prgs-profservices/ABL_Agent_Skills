@@ -200,21 +200,19 @@ END METHOD.
 METHOD PUBLIC VOID test_AnotherMethod_usesSetupInstance():
     oTestInstance:SetValue("TestValue").
 
-    Assert:Equals("TestValue", oTestInstance:GetValue(), "Value should be set").
+    Assert:Equals("TestValue", oTestInstance:GetValue()).
 END METHOD.
 ```
 
 ### Pattern 6: Using @BeforeAll for Expensive Setup
 
 ```abl
-DEFINE PRIVATE STATIC VARIABLE hDatabase AS HANDLE NO-UNDO.
 DEFINE PRIVATE VARIABLE oTestInstance AS ClassName NO-UNDO.
 
 @BeforeAll.
 METHOD PUBLIC STATIC VOID setupDatabase():
     // Expensive operation - runs once before all tests
-    CONNECT VALUE("sports2020") NO-ERROR.
-    hDatabase = LAST-EVENT:SELF.
+    CONNECT VALUE("sports2020").
 END METHOD.
 
 @AfterAll.
@@ -235,5 +233,7 @@ METHOD PUBLIC VOID tearDown():
     DELETE OBJECT oTestInstance NO-ERROR.
 END METHOD.
 ```
+
+Connecting in `@BeforeAll` works only when the test class itself does not refer to database tables. If it does, connect at startup (for example `-pf dbconn.pf`) and leave the `CONNECT`/`DISCONNECT` out of `@BeforeAll`/`@AfterAll`.
 
 **Continued in `code-examples-advanced.md`:** Pattern 7 (database operations with test data), Pattern 8 (transaction rollback), Pattern 9 (edge cases), Pattern 10 (state changes), Pattern 11 (multiple assertions), test method naming conventions, and the Arrange-Act-Assert pattern.
